@@ -88,6 +88,7 @@ class JourneyNode(ModelNormal):
             'inclusive_minimum': 60,
         },
         ('user_ttl_seconds',): {
+            'inclusive_maximum': 2147483647,
             'inclusive_minimum': 1,
         },
     }
