@@ -64,6 +64,10 @@ class JourneyBranch(ModelNormal):
     }
 
     validations = {
+        ('weight',): {
+            'inclusive_maximum': 100,
+            'inclusive_minimum': 0,
+        },
     }
 
     @cached_property
