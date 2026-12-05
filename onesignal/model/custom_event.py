@@ -112,7 +112,7 @@ class CustomEvent(ModelNormal):
         """CustomEvent - a model defined in OpenAPI
 
         Args:
-            name (str): The identifier or name of the event. Maximum 128 characters.
+            name (str): The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -205,7 +205,7 @@ class CustomEvent(ModelNormal):
         """CustomEvent - a model defined in OpenAPI
 
         Args:
-            name (str): The identifier or name of the event. Maximum 128 characters.
+            name (str): The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
