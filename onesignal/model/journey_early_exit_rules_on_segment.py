@@ -82,6 +82,7 @@ class JourneyEarlyExitRulesOnSegment(ModelNormal):
         """
         return {
             'included_segment_ids': ([str],),  # noqa: E501
+            'excluded_segment_ids': ([str],),  # noqa: E501
         }
 
     @cached_property
@@ -91,6 +92,7 @@ class JourneyEarlyExitRulesOnSegment(ModelNormal):
 
     attribute_map = {
         'included_segment_ids': 'included_segment_ids',  # noqa: E501
+        'excluded_segment_ids': 'excluded_segment_ids',  # noqa: E501
     }
 
     read_only_vars = {
@@ -134,7 +136,8 @@ class JourneyEarlyExitRulesOnSegment(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            included_segment_ids ([str]): Exit when the user enters any of these segments.. [optional]  # noqa: E501
+            included_segment_ids ([str]): The user exits the Journey when they belong to any included segment and no excluded segments.. [optional]  # noqa: E501
+            excluded_segment_ids ([str]): If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -220,7 +223,8 @@ class JourneyEarlyExitRulesOnSegment(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            included_segment_ids ([str]): Exit when the user enters any of these segments.. [optional]  # noqa: E501
+            included_segment_ids ([str]): The user exits the Journey when they belong to any included segment and no excluded segments.. [optional]  # noqa: E501
+            excluded_segment_ids ([str]): If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

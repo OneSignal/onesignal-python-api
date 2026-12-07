@@ -123,7 +123,7 @@ class JourneyEventAttribute(ModelNormal):
 
         Args:
             key (str): Event attribute key.
-            operator (str): Comparison operator.
+            operator (str): Comparison operator. New or changed conditions can't use before or after. Older Journeys may still store and return them.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -215,7 +215,7 @@ class JourneyEventAttribute(ModelNormal):
 
         Args:
             key (str): Event attribute key.
-            operator (str): Comparison operator.
+            operator (str): Comparison operator. New or changed conditions can't use before or after. Older Journeys may still store and return them.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
