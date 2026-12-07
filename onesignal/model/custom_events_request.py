@@ -110,7 +110,7 @@ class CustomEventsRequest(ModelNormal):
         """CustomEventsRequest - a model defined in OpenAPI
 
         Args:
-            events ([CustomEvent]):
+            events ([CustomEvent]): Array of event objects to be recorded. Maximum size of each event's properties is under 2 KB. Maximum size of request is 1 MB.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -199,7 +199,7 @@ class CustomEventsRequest(ModelNormal):
         """CustomEventsRequest - a model defined in OpenAPI
 
         Args:
-            events ([CustomEvent]):
+            events ([CustomEvent]): Array of event objects to be recorded. Maximum size of each event's properties is under 2 KB. Maximum size of request is 1 MB.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
