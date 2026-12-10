@@ -1539,6 +1539,13 @@ def is_valid_type(input_class_simple, valid_classes):
     return valid_type
 
 
+def is_any_type(valid_classes):
+    """An untyped property accepts every class. Keep its value as received,
+    so a string such as "Saturday" is not read as a date and 30 is not read
+    as 30.0."""
+    return {bool, date, datetime, dict, float, int, list, str}.issubset(valid_classes)
+
+
 def validate_and_convert_types(input_value, required_types_mixed, path_to_item,
                                spec_property_naming, _check_type, configuration=None):
     """Raises a TypeError is there is a problem, otherwise returns value
@@ -1595,7 +1602,7 @@ def validate_and_convert_types(input_value, required_types_mixed, path_to_item,
                                  key_type=False)
 
     # input_value's type is in valid_classes
-    if len(valid_classes) > 1 and configuration:
+    if len(valid_classes) > 1 and configuration and not is_any_type(valid_classes):
         # there are valid classes which are not the current class
         valid_classes_coercible = remove_uncoercible(
             valid_classes, input_value, spec_property_naming, must_convert=False)
