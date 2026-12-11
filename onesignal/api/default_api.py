@@ -27,6 +27,7 @@ from onesignal.model.apps import Apps
 from onesignal.model.copy_template_request import CopyTemplateRequest
 from onesignal.model.create_api_key_request import CreateApiKeyRequest
 from onesignal.model.create_api_key_response import CreateApiKeyResponse
+from onesignal.model.create_in_app_message_request import CreateInAppMessageRequest
 from onesignal.model.create_journey_request import CreateJourneyRequest
 from onesignal.model.create_notification_success_response import CreateNotificationSuccessResponse
 from onesignal.model.create_segment_conflict_response import CreateSegmentConflictResponse
@@ -48,6 +49,12 @@ from onesignal.model.generic_success_bool_response import GenericSuccessBoolResp
 from onesignal.model.get_notification_history_request_body import GetNotificationHistoryRequestBody
 from onesignal.model.get_segment_success_response import GetSegmentSuccessResponse
 from onesignal.model.get_segments_success_response import GetSegmentsSuccessResponse
+from onesignal.model.in_app_message_delete_response import InAppMessageDeleteResponse
+from onesignal.model.in_app_message_detail_response import InAppMessageDetailResponse
+from onesignal.model.in_app_message_id_response import InAppMessageIdResponse
+from onesignal.model.in_app_message_list_response import InAppMessageListResponse
+from onesignal.model.in_app_message_stats_response import InAppMessageStatsResponse
+from onesignal.model.in_app_message_status_response import InAppMessageStatusResponse
 from onesignal.model.journey import Journey
 from onesignal.model.journey_list_response import JourneyListResponse
 from onesignal.model.journey_schema_response import JourneySchemaResponse
@@ -62,6 +69,7 @@ from onesignal.model.outcomes_data import OutcomesData
 from onesignal.model.properties_body import PropertiesBody
 from onesignal.model.rate_limit_error import RateLimitError
 from onesignal.model.segment import Segment
+from onesignal.model.set_in_app_message_enabled_request import SetInAppMessageEnabledRequest
 from onesignal.model.start_live_activity_request import StartLiveActivityRequest
 from onesignal.model.start_live_activity_success_response import StartLiveActivitySuccessResponse
 from onesignal.model.subscription_body import SubscriptionBody
@@ -69,6 +77,7 @@ from onesignal.model.template_resource import TemplateResource
 from onesignal.model.templates_list_response import TemplatesListResponse
 from onesignal.model.transfer_subscription_request_body import TransferSubscriptionRequestBody
 from onesignal.model.update_api_key_request import UpdateApiKeyRequest
+from onesignal.model.update_in_app_message_request import UpdateInAppMessageRequest
 from onesignal.model.update_journey_node_request import UpdateJourneyNodeRequest
 from onesignal.model.update_journey_request import UpdateJourneyRequest
 from onesignal.model.update_live_activity_request import UpdateLiveActivityRequest
@@ -501,6 +510,64 @@ class DefaultApi(object):
                 'location_map': {
                     'app_id': 'path',
                     'custom_events_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.create_in_app_message_endpoint = _Endpoint(
+            settings={
+                'response_type': (InAppMessageIdResponse,),
+                'auth': [
+                    'rest_api_key'
+                ],
+                'endpoint_path': '/apps/{app_id}/in_app_messages',
+                'operation_id': 'create_in_app_message',
+                'http_method': 'POST',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'create_in_app_message_request',
+                ],
+                'required': [
+                    'app_id',
+                    'create_in_app_message_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'create_in_app_message_request':
+                        (CreateInAppMessageRequest,),
+                },
+                'attribute_map': {
+                    'app_id': 'app_id',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'create_in_app_message_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -976,6 +1043,63 @@ class DefaultApi(object):
                 'location_map': {
                     'app_id': 'path',
                     'token_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.delete_in_app_message_endpoint = _Endpoint(
+            settings={
+                'response_type': (InAppMessageDeleteResponse,),
+                'auth': [
+                    'rest_api_key'
+                ],
+                'endpoint_path': '/apps/{app_id}/in_app_messages/{in_app_message_id}',
+                'operation_id': 'delete_in_app_message',
+                'http_method': 'DELETE',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'in_app_message_id',
+                ],
+                'required': [
+                    'app_id',
+                    'in_app_message_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'in_app_message_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'app_id': 'app_id',
+                    'in_app_message_id': 'in_app_message_id',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'in_app_message_id': 'path',
                 },
                 'collection_format_map': {
                 }
@@ -2592,6 +2716,70 @@ class DefaultApi(object):
             },
             api_client=api_client
         )
+        self.pause_or_resume_in_app_message_endpoint = _Endpoint(
+            settings={
+                'response_type': (InAppMessageStatusResponse,),
+                'auth': [
+                    'rest_api_key'
+                ],
+                'endpoint_path': '/apps/{app_id}/in_app_messages/{in_app_message_id}/set_enabled',
+                'operation_id': 'pause_or_resume_in_app_message',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'in_app_message_id',
+                    'set_in_app_message_enabled_request',
+                ],
+                'required': [
+                    'app_id',
+                    'in_app_message_id',
+                    'set_in_app_message_enabled_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'in_app_message_id':
+                        (str,),
+                    'set_in_app_message_enabled_request':
+                        (SetInAppMessageEnabledRequest,),
+                },
+                'attribute_map': {
+                    'app_id': 'app_id',
+                    'in_app_message_id': 'in_app_message_id',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'in_app_message_id': 'path',
+                    'set_in_app_message_enabled_request': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
         self.rotate_api_key_endpoint = _Endpoint(
             settings={
                 'response_type': (CreateApiKeyResponse,),
@@ -2948,6 +3136,70 @@ class DefaultApi(object):
                 'location_map': {
                     'app_id': 'path',
                     'app': 'body',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [
+                    'application/json'
+                ]
+            },
+            api_client=api_client
+        )
+        self.update_in_app_message_endpoint = _Endpoint(
+            settings={
+                'response_type': (InAppMessageIdResponse,),
+                'auth': [
+                    'rest_api_key'
+                ],
+                'endpoint_path': '/apps/{app_id}/in_app_messages/{in_app_message_id}',
+                'operation_id': 'update_in_app_message',
+                'http_method': 'PUT',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'in_app_message_id',
+                    'update_in_app_message_request',
+                ],
+                'required': [
+                    'app_id',
+                    'in_app_message_id',
+                    'update_in_app_message_request',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'in_app_message_id':
+                        (str,),
+                    'update_in_app_message_request':
+                        (UpdateInAppMessageRequest,),
+                },
+                'attribute_map': {
+                    'app_id': 'app_id',
+                    'in_app_message_id': 'in_app_message_id',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'in_app_message_id': 'path',
+                    'update_in_app_message_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -3530,6 +3782,231 @@ class DefaultApi(object):
                 },
                 'location_map': {
                     'app_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.view_in_app_message_endpoint = _Endpoint(
+            settings={
+                'response_type': (InAppMessageDetailResponse,),
+                'auth': [
+                    'rest_api_key'
+                ],
+                'endpoint_path': '/apps/{app_id}/in_app_messages/{in_app_message_id}',
+                'operation_id': 'view_in_app_message',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'in_app_message_id',
+                ],
+                'required': [
+                    'app_id',
+                    'in_app_message_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'in_app_message_id':
+                        (str,),
+                },
+                'attribute_map': {
+                    'app_id': 'app_id',
+                    'in_app_message_id': 'in_app_message_id',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'in_app_message_id': 'path',
+                },
+                'collection_format_map': {
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.view_in_app_message_stats_endpoint = _Endpoint(
+            settings={
+                'response_type': (InAppMessageStatsResponse,),
+                'auth': [
+                    'rest_api_key'
+                ],
+                'endpoint_path': '/apps/{app_id}/in_app_messages/{in_app_message_id}/stats',
+                'operation_id': 'view_in_app_message_stats',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'in_app_message_id',
+                    'group_by',
+                    'click_type',
+                    'page_names',
+                    'element_names',
+                    'show_deleted_pages',
+                    'show_deleted_elements',
+                ],
+                'required': [
+                    'app_id',
+                    'in_app_message_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                    'group_by',
+                    'click_type',
+                ],
+                'validation': [
+                ]
+            },
+            root_map={
+                'validations': {
+                },
+                'allowed_values': {
+                    ('group_by',): {
+
+                        "PAGE_NAME": "page_name",
+                        "ELEMENT_NAME": "element_name"
+                    },
+                    ('click_type',): {
+
+                        "ALL": "all",
+                        "FIRST": "first"
+                    },
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'in_app_message_id':
+                        (str,),
+                    'group_by':
+                        ([str],),
+                    'click_type':
+                        (str,),
+                    'page_names':
+                        ([str],),
+                    'element_names':
+                        ([str],),
+                    'show_deleted_pages':
+                        (bool,),
+                    'show_deleted_elements':
+                        (bool,),
+                },
+                'attribute_map': {
+                    'app_id': 'app_id',
+                    'in_app_message_id': 'in_app_message_id',
+                    'group_by': 'group_by',
+                    'click_type': 'click_type',
+                    'page_names': 'page_names',
+                    'element_names': 'element_names',
+                    'show_deleted_pages': 'show_deleted_pages',
+                    'show_deleted_elements': 'show_deleted_elements',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'in_app_message_id': 'path',
+                    'group_by': 'query',
+                    'click_type': 'query',
+                    'page_names': 'query',
+                    'element_names': 'query',
+                    'show_deleted_pages': 'query',
+                    'show_deleted_elements': 'query',
+                },
+                'collection_format_map': {
+                    'group_by': 'csv',
+                    'page_names': 'csv',
+                    'element_names': 'csv',
+                }
+            },
+            headers_map={
+                'accept': [
+                    'application/json'
+                ],
+                'content_type': [],
+            },
+            api_client=api_client
+        )
+        self.view_in_app_messages_endpoint = _Endpoint(
+            settings={
+                'response_type': (InAppMessageListResponse,),
+                'auth': [
+                    'rest_api_key'
+                ],
+                'endpoint_path': '/apps/{app_id}/in_app_messages',
+                'operation_id': 'view_in_app_messages',
+                'http_method': 'GET',
+                'servers': None,
+            },
+            params_map={
+                'all': [
+                    'app_id',
+                    'limit',
+                    'offset',
+                ],
+                'required': [
+                    'app_id',
+                ],
+                'nullable': [
+                ],
+                'enum': [
+                ],
+                'validation': [
+                    'offset',
+                ]
+            },
+            root_map={
+                'validations': {
+                    ('offset',): {
+
+                        'inclusive_minimum': 0,
+                    },
+                },
+                'allowed_values': {
+                },
+                'openapi_types': {
+                    'app_id':
+                        (str,),
+                    'limit':
+                        (int,),
+                    'offset':
+                        (int,),
+                },
+                'attribute_map': {
+                    'app_id': 'app_id',
+                    'limit': 'limit',
+                    'offset': 'offset',
+                },
+                'location_map': {
+                    'app_id': 'path',
+                    'limit': 'query',
+                    'offset': 'query',
                 },
                 'collection_format_map': {
                 }
@@ -4480,6 +4957,93 @@ class DefaultApi(object):
             custom_events_request
         return self.create_custom_events_endpoint.call_with_http_info(**kwargs)
 
+    def create_in_app_message(
+        self,
+        app_id,
+        create_in_app_message_request,
+        **kwargs
+    ):
+        """Create in-app message  # noqa: E501
+
+        Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.create_in_app_message(app_id, create_in_app_message_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str): Your OneSignal App ID in UUID v4 format.
+            create_in_app_message_request (CreateInAppMessageRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            InAppMessageIdResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['app_id'] = \
+            app_id
+        kwargs['create_in_app_message_request'] = \
+            create_in_app_message_request
+        return self.create_in_app_message_endpoint.call_with_http_info(**kwargs)
+
     def create_journey(
         self,
         app_id,
@@ -5180,6 +5744,93 @@ class DefaultApi(object):
         kwargs['token_id'] = \
             token_id
         return self.delete_api_key_endpoint.call_with_http_info(**kwargs)
+
+    def delete_in_app_message(
+        self,
+        app_id,
+        in_app_message_id,
+        **kwargs
+    ):
+        """Delete in-app message  # noqa: E501
+
+        Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.delete_in_app_message(app_id, in_app_message_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str): Your OneSignal App ID in UUID v4 format.
+            in_app_message_id (str): UUID of the in-app message to delete.
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            InAppMessageDeleteResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['app_id'] = \
+            app_id
+        kwargs['in_app_message_id'] = \
+            in_app_message_id
+        return self.delete_in_app_message_endpoint.call_with_http_info(**kwargs)
 
     def delete_journey(
         self,
@@ -7372,6 +8023,97 @@ class DefaultApi(object):
             organization_id
         return self.list_audit_logs_endpoint.call_with_http_info(**kwargs)
 
+    def pause_or_resume_in_app_message(
+        self,
+        app_id,
+        in_app_message_id,
+        set_in_app_message_enabled_request,
+        **kwargs
+    ):
+        """Pause or resume in-app message  # noqa: E501
+
+        Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.pause_or_resume_in_app_message(app_id, in_app_message_id, set_in_app_message_enabled_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str): Your OneSignal App ID in UUID v4 format.
+            in_app_message_id (str): UUID of the in-app message to pause or resume.
+            set_in_app_message_enabled_request (SetInAppMessageEnabledRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            InAppMessageStatusResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['app_id'] = \
+            app_id
+        kwargs['in_app_message_id'] = \
+            in_app_message_id
+        kwargs['set_in_app_message_enabled_request'] = \
+            set_in_app_message_enabled_request
+        return self.pause_or_resume_in_app_message_endpoint.call_with_http_info(**kwargs)
+
     def rotate_api_key(
         self,
         app_id,
@@ -7909,6 +8651,97 @@ class DefaultApi(object):
         kwargs['app'] = \
             app
         return self.update_app_endpoint.call_with_http_info(**kwargs)
+
+    def update_in_app_message(
+        self,
+        app_id,
+        in_app_message_id,
+        update_in_app_message_request,
+        **kwargs
+    ):
+        """Update in-app message  # noqa: E501
+
+        Replace a custom HTML in-app message's definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.update_in_app_message(app_id, in_app_message_id, update_in_app_message_request, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str): Your OneSignal App ID in UUID v4 format.
+            in_app_message_id (str): UUID of the in-app message to update.
+            update_in_app_message_request (UpdateInAppMessageRequest):
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            InAppMessageIdResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['app_id'] = \
+            app_id
+        kwargs['in_app_message_id'] = \
+            in_app_message_id
+        kwargs['update_in_app_message_request'] = \
+            update_in_app_message_request
+        return self.update_in_app_message_endpoint.call_with_http_info(**kwargs)
 
     def update_journey(
         self,
@@ -8729,6 +9562,271 @@ class DefaultApi(object):
         kwargs['app_id'] = \
             app_id
         return self.view_api_keys_endpoint.call_with_http_info(**kwargs)
+
+    def view_in_app_message(
+        self,
+        app_id,
+        in_app_message_id,
+        **kwargs
+    ):
+        """View in-app message  # noqa: E501
+
+        Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.view_in_app_message(app_id, in_app_message_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str): Your OneSignal App ID in UUID v4 format.
+            in_app_message_id (str): UUID of the in-app message to retrieve.
+
+        Keyword Args:
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            InAppMessageDetailResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['app_id'] = \
+            app_id
+        kwargs['in_app_message_id'] = \
+            in_app_message_id
+        return self.view_in_app_message_endpoint.call_with_http_info(**kwargs)
+
+    def view_in_app_message_stats(
+        self,
+        app_id,
+        in_app_message_id,
+        **kwargs
+    ):
+        """View in-app message stats  # noqa: E501
+
+        Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.view_in_app_message_stats(app_id, in_app_message_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str): Your OneSignal App ID in UUID v4 format.
+            in_app_message_id (str): UUID of the in-app message to retrieve stats for.
+
+        Keyword Args:
+            group_by ([str]): Dimensions each row is grouped by: `page_name`, `element_name`, or both, comma-separated. Omit for a single row of totals for the whole in-app message.. [optional]
+            click_type (str): Which clicks the `clicks` field counts. `all` counts every click. `first` counts only the first click a user makes on the in-app message. Later clicks on any element are not counted.. [optional] if omitted the server will use the default value of "all"
+            page_names ([str]): Only include these pages, comma-separated. Requires `page_name` in `group_by`.. [optional]
+            element_names ([str]): Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the `data-onesignal-unique-label` values. Requires `element_name` in `group_by`.. [optional]
+            show_deleted_pages (bool): Include pages that have been removed from the in-app message. No effect without `group_by`.. [optional] if omitted the server will use the default value of False
+            show_deleted_elements (bool): Include clickable elements that have been removed from the in-app message. No effect without `group_by`.. [optional] if omitted the server will use the default value of False
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            InAppMessageStatsResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['app_id'] = \
+            app_id
+        kwargs['in_app_message_id'] = \
+            in_app_message_id
+        return self.view_in_app_message_stats_endpoint.call_with_http_info(**kwargs)
+
+    def view_in_app_messages(
+        self,
+        app_id,
+        **kwargs
+    ):
+        """View in-app messages  # noqa: E501
+
+        Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.  # noqa: E501
+        This method makes a synchronous HTTP request by default. To make an
+        asynchronous HTTP request, please pass async_req=True
+
+        >>> thread = api.view_in_app_messages(app_id, async_req=True)
+        >>> result = thread.get()
+
+        Args:
+            app_id (str): Your OneSignal App ID in UUID v4 format.
+
+        Keyword Args:
+            limit (int): In-app messages per page, up to `20`. A larger value returns `20`. A value below `1` also returns `20`.. [optional] if omitted the server will use the default value of 20
+            offset (int): Number of in-app messages to skip.. [optional] if omitted the server will use the default value of 0
+            _return_http_data_only (bool): response data without head status
+                code and headers. Default is True.
+            _preload_content (bool): if False, the urllib3.HTTPResponse object
+                will be returned without reading/decoding response data.
+                Default is True.
+            _request_timeout (int/float/tuple): timeout setting for this request. If
+                one number provided, it will be total request timeout. It can also
+                be a pair (tuple) of (connection, read) timeouts.
+                Default is None.
+            _check_input_type (bool): specifies if type checking
+                should be done one the data sent to the server.
+                Default is True.
+            _check_return_type (bool): specifies if type checking
+                should be done one the data received from the server.
+                Default is True.
+            _spec_property_naming (bool): True if the variable names in the input data
+                are serialized names, as specified in the OpenAPI document.
+                False if the variable names in the input data
+                are pythonic names, e.g. snake case (default)
+            _content_type (str/None): force body content-type.
+                Default is None and content-type will be predicted by allowed
+                content-types and body.
+            _host_index (int/None): specifies the index of the server
+                that we want to use.
+                Default is read from the configuration.
+            _request_auths (list): set to override the auth_settings for an a single
+                request; this effectively ignores the authentication
+                in the spec for a single request.
+                Default is None
+            async_req (bool): execute request asynchronously
+
+        Returns:
+            InAppMessageListResponse
+                If the method is called asynchronously, returns the request
+                thread.
+        """
+        kwargs['async_req'] = kwargs.get(
+            'async_req', False
+        )
+        kwargs['_return_http_data_only'] = kwargs.get(
+            '_return_http_data_only', True
+        )
+        kwargs['_preload_content'] = kwargs.get(
+            '_preload_content', True
+        )
+        kwargs['_request_timeout'] = kwargs.get(
+            '_request_timeout', None
+        )
+        kwargs['_check_input_type'] = kwargs.get(
+            '_check_input_type', True
+        )
+        kwargs['_check_return_type'] = kwargs.get(
+            '_check_return_type', True
+        )
+        kwargs['_spec_property_naming'] = kwargs.get(
+            '_spec_property_naming', False
+        )
+        kwargs['_content_type'] = kwargs.get(
+            '_content_type')
+        kwargs['_host_index'] = kwargs.get('_host_index')
+        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
+        kwargs['app_id'] = \
+            app_id
+        return self.view_in_app_messages_endpoint.call_with_http_info(**kwargs)
 
     def view_journey(
         self,

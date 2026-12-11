@@ -15,8 +15,8 @@
 
 A powerful way to send personalized messages at scale and build effective customer engagement strategies. Learn more at onesignal.com
 
-- API version: 5.20.0
-- Package version: 5.20.0
+- API version: 5.21.0
+- Package version: 5.21.0
 
 ## Requirements
 
