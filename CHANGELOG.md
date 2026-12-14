@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.21.0](https://github.com/OneSignal/onesignal-python-api/compare/v5.20.0...v5.21.0) (2026-12-14)
+
+### Features
+
+* add v5.21.0 package updates ([94951a2](https://github.com/OneSignal/onesignal-python-api/commit/94951a27da0b31afb092916ce7ee2d4dd237b600))
+* add v5.21.0 package updates ([#147](https://github.com/OneSignal/onesignal-python-api/issues/147)) ([717fc7d](https://github.com/OneSignal/onesignal-python-api/commit/717fc7d387387f3d5d1a3ac680e41e6229ccf20a)), closes [OneSignal/api-client-libraries#500](https://github.com/OneSignal/api-client-libraries/issues/500) [OneSignal/api-client-libraries#499](https://github.com/OneSignal/api-client-libraries/issues/499)
+
 ## [5.20.0](https://github.com/OneSignal/onesignal-python-api/compare/v5.19.0...v5.20.0) (2026-12-07)
 
 ### Features
