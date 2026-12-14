@@ -70,6 +70,13 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_create_in_app_message(self):
+        """Test case for create_in_app_message
+
+        Create in-app message  # noqa: E501
+        """
+        pass
+
     def test_create_journey(self):
         """Test case for create_journey
 
@@ -120,6 +127,13 @@ class TestDefaultApi(unittest.TestCase):
         """Test case for delete_api_key
 
         Delete API key  # noqa: E501
+        """
+        pass
+
+    def test_delete_in_app_message(self):
+        """Test case for delete_in_app_message
+
+        Delete in-app message  # noqa: E501
         """
         pass
 
@@ -293,6 +307,13 @@ class TestDefaultApi(unittest.TestCase):
         """
         pass
 
+    def test_pause_or_resume_in_app_message(self):
+        """Test case for pause_or_resume_in_app_message
+
+        Pause or resume in-app message  # noqa: E501
+        """
+        pass
+
     def test_rotate_api_key(self):
         """Test case for rotate_api_key
 
@@ -331,6 +352,13 @@ class TestDefaultApi(unittest.TestCase):
         """Test case for update_app
 
         Update an app  # noqa: E501
+        """
+        pass
+
+    def test_update_in_app_message(self):
+        """Test case for update_in_app_message
+
+        Update in-app message  # noqa: E501
         """
         pass
 
@@ -392,6 +420,27 @@ class TestDefaultApi(unittest.TestCase):
         """Test case for view_api_keys
 
         View API keys  # noqa: E501
+        """
+        pass
+
+    def test_view_in_app_message(self):
+        """Test case for view_in_app_message
+
+        View in-app message  # noqa: E501
+        """
+        pass
+
+    def test_view_in_app_message_stats(self):
+        """Test case for view_in_app_message_stats
+
+        View in-app message stats  # noqa: E501
+        """
+        pass
+
+    def test_view_in_app_messages(self):
+        """Test case for view_in_app_messages
+
+        View in-app messages  # noqa: E501
         """
         pass
 

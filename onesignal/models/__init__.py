@@ -24,6 +24,8 @@ from onesignal.model.button import Button
 from onesignal.model.copy_template_request import CopyTemplateRequest
 from onesignal.model.create_api_key_request import CreateApiKeyRequest
 from onesignal.model.create_api_key_response import CreateApiKeyResponse
+from onesignal.model.create_in_app_message_input import CreateInAppMessageInput
+from onesignal.model.create_in_app_message_request import CreateInAppMessageRequest
 from onesignal.model.create_journey_request import CreateJourneyRequest
 from onesignal.model.create_notification_success_response import CreateNotificationSuccessResponse
 from onesignal.model.create_segment_conflict_response import CreateSegmentConflictResponse
@@ -61,6 +63,21 @@ from onesignal.model.get_notification_history_request_body import GetNotificatio
 from onesignal.model.get_segment_success_response import GetSegmentSuccessResponse
 from onesignal.model.get_segments_success_response import GetSegmentsSuccessResponse
 from onesignal.model.identity_object import IdentityObject
+from onesignal.model.in_app_message_delete_response import InAppMessageDeleteResponse
+from onesignal.model.in_app_message_detail import InAppMessageDetail
+from onesignal.model.in_app_message_detail_response import InAppMessageDetailResponse
+from onesignal.model.in_app_message_id_payload import InAppMessageIdPayload
+from onesignal.model.in_app_message_id_response import InAppMessageIdResponse
+from onesignal.model.in_app_message_list_item import InAppMessageListItem
+from onesignal.model.in_app_message_list_payload import InAppMessageListPayload
+from onesignal.model.in_app_message_list_response import InAppMessageListResponse
+from onesignal.model.in_app_message_stats_payload import InAppMessageStatsPayload
+from onesignal.model.in_app_message_stats_response import InAppMessageStatsResponse
+from onesignal.model.in_app_message_stats_row import InAppMessageStatsRow
+from onesignal.model.in_app_message_status_payload import InAppMessageStatusPayload
+from onesignal.model.in_app_message_status_response import InAppMessageStatusResponse
+from onesignal.model.in_app_message_trigger_condition import InAppMessageTriggerCondition
+from onesignal.model.in_app_message_trigger_set import InAppMessageTriggerSet
 from onesignal.model.include_aliases import IncludeAliases
 from onesignal.model.journey import Journey
 from onesignal.model.journey_audience import JourneyAudience
@@ -112,6 +129,7 @@ from onesignal.model.segment import Segment
 from onesignal.model.segment_data import SegmentData
 from onesignal.model.segment_details import SegmentDetails
 from onesignal.model.segment_notification_target import SegmentNotificationTarget
+from onesignal.model.set_in_app_message_enabled_request import SetInAppMessageEnabledRequest
 from onesignal.model.start_live_activity_request import StartLiveActivityRequest
 from onesignal.model.start_live_activity_success_response import StartLiveActivitySuccessResponse
 from onesignal.model.subscription import Subscription
@@ -121,6 +139,8 @@ from onesignal.model.template_resource import TemplateResource
 from onesignal.model.templates_list_response import TemplatesListResponse
 from onesignal.model.transfer_subscription_request_body import TransferSubscriptionRequestBody
 from onesignal.model.update_api_key_request import UpdateApiKeyRequest
+from onesignal.model.update_in_app_message_input import UpdateInAppMessageInput
+from onesignal.model.update_in_app_message_request import UpdateInAppMessageRequest
 from onesignal.model.update_journey_node_request import UpdateJourneyNodeRequest
 from onesignal.model.update_journey_request import UpdateJourneyRequest
 from onesignal.model.update_live_activity_request import UpdateLiveActivityRequest
