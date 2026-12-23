@@ -12,6 +12,8 @@ import sys
 import unittest
 
 import onesignal
+from onesignal.model.export_subscriptions_filter import ExportSubscriptionsFilter
+globals()['ExportSubscriptionsFilter'] = ExportSubscriptionsFilter
 from onesignal.model.export_subscriptions_request_body import ExportSubscriptionsRequestBody
 
 

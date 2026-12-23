@@ -84,6 +84,7 @@ class Button(ModelNormal):
             'id': (str,),  # noqa: E501
             'text': (str,),  # noqa: E501
             'icon': (str,),  # noqa: E501
+            'icon_type': (str,),  # noqa: E501
         }
 
     @cached_property
@@ -95,6 +96,7 @@ class Button(ModelNormal):
         'id': 'id',  # noqa: E501
         'text': 'text',  # noqa: E501
         'icon': 'icon',  # noqa: E501
+        'icon_type': 'icon_type',  # noqa: E501
     }
 
     read_only_vars = {
@@ -143,6 +145,7 @@ class Button(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             text (str): [optional]  # noqa: E501
             icon (str): [optional]  # noqa: E501
+            icon_type (str): iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -234,6 +237,7 @@ class Button(ModelNormal):
                                 _visited_composed_classes = (Animal,)
             text (str): [optional]  # noqa: E501
             icon (str): [optional]  # noqa: E501
+            icon_type (str): iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
